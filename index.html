@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cayden Tong — Game Developer</title>
+<title>Cayden Tong — Game Programmer</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a191d'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='18' font-weight='700' fill='%23ff6b35' text-anchor='middle'%3E%3E%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,16 +43,13 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  .wrap {
-    position: relative;
-    z-index: 1;
-  }
-
   ::selection { background: var(--accent); color: #131215; }
 
   a { color: inherit; }
 
   .wrap {
+    position: relative;
+    z-index: 1;
     max-width: 1080px;
     margin: 0 auto;
     padding: 60px 20px 90px;
@@ -68,9 +65,7 @@
     padding: 48px 40px;
   }
 
-  header.hero {
-    padding-bottom: 10px;
-  }
+  header.hero { padding-bottom: 10px; }
 
   .kicker {
     font-family: 'JetBrains Mono', monospace;
@@ -81,31 +76,6 @@
   }
 
   .kicker .prompt { color: var(--text-dim); margin-right: 8px; }
-
-  .status {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0 0 20px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--text-dim);
-  }
-
-  .status .dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--ok);
-    box-shadow: 0 0 0 0 rgba(107, 214, 138, 0.5);
-    animation: pulse 2.2s ease-out infinite;
-  }
-
-  @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(107, 214, 138, 0.45); }
-    70% { box-shadow: 0 0 0 7px rgba(107, 214, 138, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(107, 214, 138, 0); }
-  }
 
   h1 {
     font-family: 'JetBrains Mono', monospace;
@@ -160,9 +130,7 @@
     gap: 16px 18px;
   }
 
-  .about .gutter p {
-    grid-column: 2;
-  }
+  .about .gutter p { grid-column: 2; }
 
   .about .ln {
     grid-column: 1;
@@ -303,9 +271,7 @@
 
   .project .link:hover { color: var(--accent); border-color: var(--accent); }
 
-  footer {
-    padding: 0;
-  }
+  footer { padding: 0; }
 
   footer .label { margin-bottom: 18px; }
 
@@ -334,13 +300,12 @@
   @media (min-width: 860px) {
     .project-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 24px;
     }
 
-    .project {
-      border-top: none;
-      padding: 0;
+    .project,
+    .project:first-of-type {
       background: var(--bg);
       border: 1px solid var(--line);
       border-radius: 8px;
@@ -357,12 +322,12 @@
   @media (max-width: 520px) {
     .card { padding: 32px 24px; }
     .about .gutter { grid-template-columns: 1fr; }
+    .about .gutter p { grid-column: 1; }
     .about .ln { display: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .status .dot { animation: none; }
   }
 
   a:focus-visible, button:focus-visible {
@@ -431,7 +396,7 @@
       <span class="ln">01</span>
       <p>I'm a Game Development / Programming graduate from CG Spectrum who likes working close to the systems that make a game feel good — movement, combat readability, and the small tools that keep a team out of the weeds.</p>
       <span class="ln">02</span>
-      <p>I am proficient in C++ inside Unreal Engine 5 & in native C++ applications/games. Currently looking for graduate or junior roles in network programming or 3D graphics programming.</p>
+      <p>I am proficient in C++ inside Unreal Engine 5 &amp; in native C++ applications/games. Currently looking for graduate or junior roles in network programming or 3D graphics programming.</p>
     </div>
     <ul class="skills-list">
       <li class="lang">C++</li>
@@ -447,51 +412,24 @@
   <section id="projects" class="card">
     <p class="label"><span class="prompt">&gt;</span>Selected projects</p>
 
-    <!-- To add another project, copy one .project block (from <div class="project"> to </div>)
-         and update the index number, heading, description, tags, and link.
-
-         To add a thumbnail image, replace the placeholder div:
-           <div class="thumb placeholder"><span>Add screenshot / gif</span></div>
-         with:
-           <div class="thumb"><img src="images/your-image.jpg" alt="Project Name screenshot"></div>
-         (create an "images" folder next to this file and put your image in it) -->
-
     <div class="project-grid">
 
     <div class="project">
-      <div class="thumb placeholder"><span>Add screenshot / gif</span></div>
-      <div class="project-head"><span class="index">01</span><h3>Project Name</h3></div>
-      <p class="desc">One or two sentences on what the project is and what you built — the mechanic, system, or tool you were responsible for, and who you built it with.</p>
+      <div class="thumb"><img src="images/voxel-renderer.jpg" alt="Voxel terrain with grass hills and sand, drawn by my renderer"></div>
+      <div class="project-head"><span class="index">01</span><h3>Voxel Renderer</h3></div>
+      <p class="desc">A voxel terrain renderer written in C++ and OpenGL, drawing textured grass and sand landscapes that stretch into the distance.</p>
       <div class="meta">
-        <span class="tag">Engine</span>
-        <span class="tag lang">Language</span>
-        <span class="tag team">Solo / Team of N</span>
-        <a class="link" href="project-template.html">View project →</a>
+        <span class="tag">OpenGL</span>
+        <span class="tag lang">C++</span>
+        <span class="tag team">Solo</span>
+        <a class="link" href="#">View on GitHub</a>
       </div>
     </div>
 
     <div class="project">
       <div class="thumb placeholder"><span>Add screenshot / gif</span></div>
       <div class="project-head"><span class="index">02</span><h3>Project Name</h3></div>
-      <p class="desc">One or two sentences on what the project is and what you built — the mechanic, system, or tool you were responsible for, and who you built it with.</p>
-      <div class="meta">
-        <span class="tag">Engine</span>
-        <span class="tag lang">Language</span>
-        <span class="tag team">Solo / Team of N</span>
-        <a class="link" href="project-template.html">View project →</a>
-      </div>
-    </div>
-
-    <div class="project">
-      <div class="thumb placeholder"><span>Add screenshot / gif</span></div>
-      <div class="project-head"><span class="index">03</span><h3>Project Name</h3></div>
-      <p class="desc">One or two sentences on what the project is and what you built — the mechanic, system, or tool you were responsible for, and who you built it with.</p>
-      <div class="meta">
-        <span class="tag">Engine</span>
-        <span class="tag lang">Language</span>
-        <span class="tag team">Solo / Team of N</span>
-        <a class="link" href="project-template.html">View project →</a>
-      </div>
+      <p class="desc">Description coming soon.</p>
     </div>
 
     </div>
@@ -501,7 +439,7 @@
   <footer id="contact" class="card">
     <p class="label"><span class="prompt">&gt;</span>Get in touch</p>
     <div class="contact-row">
-      <a href="mailto:cayden.tong@email.com">caydenwas@gmail.com</a>
+      <a href="mailto:caydenwas@gmail.com">caydenwas@gmail.com</a>
       <a href="#">itch.io</a>
       <a href="#">GitHub</a>
       <a href="#">LinkedIn</a>
@@ -517,7 +455,6 @@
 <script>
   (function () {
     var canHover = window.matchMedia('(any-pointer: fine)').matches || !('ontouchstart' in window);
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (!canHover) return;
 
@@ -561,7 +498,7 @@
 
   console.log('%c> whoami', 'font-family: monospace; color: #4ecdc4;');
   console.log('%cCayden Tong — Game Developer & Programmer', 'font-family: monospace; color: #ff6b35;');
-  console.log('%cLooking for the code? Poking around a portfolio site \u2014 I like the curiosity. Let\'s talk: cayden.tong@email.com', 'font-family: monospace; color: #96918a;');
+  console.log('%cLooking for the code? Poking around a portfolio site \u2014 I like the curiosity. Let\'s talk: caydenwas@gmail.com', 'font-family: monospace; color: #96918a;');
 </script>
 
 </body>
